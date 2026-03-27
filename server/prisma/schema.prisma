@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  CRITICAL
+}
+
+enum Status {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+}
+
+model Planet {
+  id        Int       @id @default(autoincrement())
+  name      String    @unique
+  color     String
+  icon      String
+  createdAt DateTime  @default(now()) @map("created_at")
+  missions  Mission[]
+
+  @@map("planets")
+}
+
+model Mission {
+  id          Int       @id @default(autoincrement())
+  title       String
+  description String?
+  priority    Priority  @default(LOW)
+  status      Status    @default(PENDING)
+  deadline    DateTime?
+  planetId    Int?      @map("planet_id")
+  planet      Planet?   @relation(fields: [planetId], references: [id], onDelete: SetNull)
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@map("missions")
+}

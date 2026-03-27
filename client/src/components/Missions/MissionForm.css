@@ -1,0 +1,50 @@
+.mission-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mission-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mission-form__label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.mission-form__field input,
+.mission-form__field textarea,
+.mission-form__field select {
+  width: 100%;
+}
+
+.mission-form__field textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.mission-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.mission-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-color);
+}
+
+@media (max-width: 480px) {
+  .mission-form__row {
+    grid-template-columns: 1fr;
+  }
+}

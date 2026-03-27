@@ -1,0 +1,35 @@
+.planet-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.planet-selector__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.planet-selector__item:hover {
+  border-color: var(--planet-color, var(--accent-purple));
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.planet-selector__item--active {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--planet-color, var(--accent-purple));
+}
+
+.planet-selector__item svg {
+  font-size: 1rem;
+}
